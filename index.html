@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フレブル「カイカイ」研究所 | アレルギー対応フード徹底比較</title>
+    <style>
+        /* --- 基本設定 --- */
+        :root {
+            --primary-color: #008080; /* 知的なティールグリーン */
+            --accent-color: #e74c3c; /* 購買を促す強い赤 */
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s; }
+        a:hover { opacity: 0.8; }
+        img { max-width: 100%; height: auto; vertical-align: bottom; }
+        
+        /* --- ヘッダー --- */
+        header {
+            background: white;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        /* --- ヒーローセクション --- */
+        .hero {
+            background: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        .hero h1 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+        .hero p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .hero strong {
+            background: linear-gradient(transparent 60%, #ffeb3b 60%);
+            padding: 0 5px;
+        }
+        .hero-image-wrapper {
+            margin: 20px auto 0;
+            max-width: 600px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* コンテンツ幅 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* --- 悩みセクション --- */
+        .problem-section {
+            background: #fff3cd; /* 注意を引く黄色系 */
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 2px solid #ffeeba;
+        }
+        .problem-title {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #856404;
+            font-size: 1.2rem;
+        }
+        .check-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .check-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .check-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 5px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        /* --- 比較表 --- */
+        h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        h2::after {
+             content: "";
+             position: absolute;
+             bottom: 0;
+             left: 50%;
+             transform: translateX(-50%);
+             width: 60px;
+             height: 3px;
+             background: var(--accent-color);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 50px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 600px; /* スマホでの横スクロール幅 */
+        }
+        th {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 10px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+        .rank-1-row { background: #fffef0; border-left: 4px solid var(--accent-color); }
+        .score { font-weight: bold; color: var(--accent-color); font-size: 1.3rem; }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            border-radius: 20px;
+            color: white;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        .badge-safe { background: #27ae60; } /* 安全 */
+        .badge-caution { background: #f39c12; } /* 注意 */
+        
+        /* --- 商品カード --- */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            border: 1px solid #eee;
+            position: relative;
+        }
+        .rank-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 0 0 12px 0;
+            z-index: 2;
+        }
+        .product-image-area {
+            text-align: center;
+            background: #fafafa;
+            padding: 30px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .product-image-area img {
+             max-height: 250px; /* 画像の高さ制限 */
+             object-fit: contain;
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+        .product-title {
+            font-size: 1.5rem;
+            margin: 0 0 15px 0;
+            color: var(--primary-color);
+        }
+        .product-tags span {
+            background: #eefcfc;
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            font-weight: bold;
+        }
+        .description-box {
+             background: #f9f9f9;
+             padding: 15px;
+             border-radius: 8px;
+             margin-top: 20px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            text-align: center;
+            background: var(--accent-color);
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 50px; /* 丸ボタン */
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+            position: relative;
+        }
+        .btn::after {
+             content: " >";
+             position: absolute;
+             right: 20px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.8rem;
+            color: #888;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🐶 フレブル「カイカイ」研究所</div>
+    </header>
+
+    <section class="hero">
+        <h1>そのしつこい「痒み」、<br>フードのせいかもしれません。</h1>
+        <p>ステロイド漬けになる前に見直したい。<br><strong>「チキン完全除去」</strong>で始める本気の皮膚ケア。</p>
+        <div class="hero-image-wrapper">
+            <img src="https://placehold.co/800x450/e0f7fa/008080?text=【イメージ画像】首を痒がるフレンチブルドッグ" alt="痒がるフレンチブルドッグ">
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <section class="problem-section">
+            <h2 class="problem-title">こんな「カイカイ」サイン出ていませんか？</h2>
+            <ul class="check-list">
+                <li>暇さえあれば手足を舐め壊している</li>
+                <li>顔のシワの間が赤くただれている</li>
+                <li>「アレルギー対応」フードでも治らなかった</li>
+                <li>病院の薬をやめると、すぐ再発する</li>
+            </ul>
+            <p style="font-size:0.95rem; margin-top:20px; line-height:1.8;">
+                多くのランキングサイトでは、アレルギー原因になりやすい<b>「チキン」や「曖昧な動物性油脂」入りのフードが上位にあります。</b><br>
+                当サイトでは、本当に敏感なフレブルのために<span style="color:red;font-weight:bold;background: #fffeb3;padding: 2px;">「アレルゲンを徹底排除」</span>したフードだけを厳選しました。
+            </p>
+        </section>
+
+        <h2>🏆 アレルギー対応フード徹底比較表</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ランク</th>
+                        <th>商品名・特徴</th>
+                        <th>主原料<br>(タンパク源)</th>
+                        <th>コスパ<br><small>(1日/120g換算)</small></th>
+                        <th>カイカイ<br>評価</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="rank-1-row">
+                        <td class="score">1位</td>
+                        <td style="text-align:left;">
+                            <strong>【仮想】ベニソン・ケア・プロ</strong><br>
+                            <span class="badge badge-safe">チキン完全不使用</span>
+                        </td>
+                        <td><strong>鹿肉</strong><br><small>(単一タンパク)</small></td>
+                        <td>約380円</td>
+                        <td class="score">S+</td>
+                    </tr>
+                    <tr>
+                        <td class="score" style="color:#555;">2位</td>
+                        <td style="text-align:left;">
+                            <strong>【仮想】オーシャン・ブルー・センシティブ</strong><br>
+                            <span class="badge badge-safe">グレインフリー</span>
+                        </td>
+                        <td><strong>サーモン＆タラ</strong><br><small>(魚類)</small></td>
+                        <td>約320円</td>
+                        <td class="score">A</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#aaa;">圏外</td>
+                        <td style="text-align:left; color:#777;">
+                            <strong>【比較用】一般的なプレミアムフードX</strong><br>
+                            <span class="badge badge-caution">鶏脂使用の可能性</span>
+                        </td>
+                        <td>チキン生肉</td>
+                        <td>約180円</td>
+                        <td class="score" style="color:#aaa;">C</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="product-card">
+            <span class="rank-badge">第1位</span>
+            <div class="product-image-area">
+                <img src="https://placehold.co/400x400/ffecd2/e67e22?text=【商品画像】ベニソン・ケア・プロ(鹿肉フード)" alt="ベニソン・ケア・プロのパッケージ画像">
+            </div>
+            <div class="product-content">
+                <h3 class="product-title">【仮想】ベニソン・ケア・プロ</h3>
+                <div class="product-tags">
+                    <span>鹿肉単一タンパク</span>
+                    <span>グレインフリー</span>
+                    <span>獣医師共同開発</span>
+                </div>
+                <div class="description-box">
+                    <p>
+                        <strong>【ここがフレブルに最適】</strong><br>
+                        アレルギー原因になりにくい高級食材「鹿肉」を50%以上使用。フレブルの天敵である「脂質」も控えめ(10%以下)なので、太りやすい子にも安心。涙やけに悩む飼い主さんのリピート率が非常に高い、本命フードです。
+                    </p>
+                </div>
+                <a href="#" class="btn" target="_blank" rel="noopener noreferrer">
+                    【初回半額】公式サイトで詳細を見る
+                </a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="rank-badge" style="background:#95a5a6;">第2位</span>
+             <div class="product-image-area">
+                <img src="https://placehold.co/400x400/dff9fb/3498db?text=【商品画像】オーシャン・ブルー(魚フード)" alt="オーシャン・ブルーのパッケージ画像">
+            </div>
+            <div class="product-content">
+                <h3 class="product-title">【仮想】オーシャン・ブルー・センシティブ</h3>
+                <div class="product-tags">
+                    <span>サーモン＆タラ</span>
+                    <span>オメガ3脂肪酸豊富</span>
+                </div>
+                <div class="description-box">
+                    <p>
+                        <strong>【ここがフレブルに最適】</strong><br>
+                        皮膚の炎症を抑える効果が期待できる「オメガ3脂肪酸（EPA・DHA）」が豊富な魚系フード。乾燥によるフケやかゆみがある子におすすめです。ただし、魚特有の匂いが強いため、食いつきには個体差があります。
+                    </p>
+                </div>
+                <a href="#" class="btn" style="background:#3498db;" target="_blank" rel="noopener noreferrer">
+                    Amazonで口コミを見る
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2024 フレブル「カイカイ」研究所 All Rights Reserved.</p>
+        <p style="font-size:0.7rem; margin-top:10px;">※当サイトは、消費者庁の定める「景品表示法」に基づき、アフィリエイトプログラムを利用した広告収益を得ています。紹介する商品が必ずしもアレルギーの治癒を保証するものではありません。</p>
+    </footer>
+
+</body>
+</html>
